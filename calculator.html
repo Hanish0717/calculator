@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smooth Dark Calculator</title>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .calculator {
+        background: #1e1e2f;
+        border-radius: 25px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        width: 320px;
+    }
+    #display {
+        width: 100%;
+        height: 60px;
+        background: #2b2b3c;
+        border-radius: 15px;
+        border: none;
+        color: #fff;
+        font-size: 2rem;
+        text-align: right;
+        padding: 10px 20px;
+        margin-bottom: 20px;
+        transition: all 0.2s;
+    }
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-gap: 15px;
+    }
+    button {
+        padding: 20px;
+        font-size: 1.5rem;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        color: #fff;
+        background: #44445c;
+        transition: all 0.15s ease;
+        box-shadow: 0 5px #33334d;
+    }
+    button:hover {
+        background: #5a5a7b;
+    }
+    button:active {
+        transform: scale(0.95);
+        box-shadow: 0 2px #33334d;
+    }
+    .operator {
+        background: #ff8c42;
+    }
+    .operator:hover {
+        background: #ffa05b;
+    }
+    .clear {
+        grid-column: span 4;
+        background: #ff5e57;
+    }
+    .clear:hover {
+        background: #ff7875;
+    }
+</style>
+</head>
+<body>
+<div class="calculator">
+    <input type="text" id="display" disabled placeholder="0">
+    <div class="buttons">
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+        <button class="operator" onclick="appendOperation('/')">/</button>
+
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+        <button class="operator" onclick="appendOperation('*')">*</button>
+
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+        <button class="operator" onclick="appendOperation('-')">-</button>
+
+        <button onclick="appendNumber('0')">0</button>
+        <button onclick="appendNumber('.')">.</button>
+        <button class="operator" onclick="compute()">=</button>
+        <button class="operator" onclick="appendOperation('+')">+</button>
+
+        <button class="clear" onclick="clearDisplay()">C</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+    let expression = '';
+
+    function appendNumber(num) {
+        expression += num;
+        updateDisplay();
+    }
+
+    function appendOperation(op) {
+        // Prevent multiple operators in a row
+        if (expression === '') return;
+        const lastChar = expression[expression.length - 1];
+        if ('+-*/'.includes(lastChar)) {
+            expression = expression.slice(0, -1) + op;
+        } else {
+            expression += op;
+        }
+        updateDisplay();
+    }
+
+    function compute() {
+        try {
+            expression = eval(expression).toString();
+        } catch {
+            expression = 'Error';
+        }
+        updateDisplay();
+    }
+
+    function clearDisplay() {
+        expression = '';
+        updateDisplay();
+    }
+
+    function updateDisplay() {
+        display.value = expression || '0';
+    }
+</script>
+</body>
+</html>
